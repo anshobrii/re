@@ -304,3 +304,136 @@ nav{position:fixed;top:32px;left:0;right:0;z-index:1000;background:rgba(5,5,8,.8
 </style>
 </head>
 <body>
+<!-- BOOT -->
+<div id="boot"><canvas id="bootCv"></canvas><div class="b-inner"><div class="b-logo">AASHUTOSH <span>PRASHANT</span></div><div class="b-lines" id="bootLines"></div><div class="b-prog"><div class="b-plbl"><span>SYSTEM INITIALIZATION</span><span id="bPct">0%</span></div><div class="b-bar"><div class="b-fill" id="bFill"></div></div></div><div class="b-stat" id="bStat">LOADING MODULES...</div></div></div>
+<!-- WELCOME -->
+<div id="welcome"><div class="w-inner"><div class="w-greet" id="wGreet"></div><div class="w-sub">Welcome to <b>Aashutosh Prashant's</b> cybersecurity command center.<br>I'd love to know who's visiting.</div><div class="w-prompt">// identify yourself, operator</div><div class="w-iw"><input type="text" class="w-inp" id="nameInp" placeholder="Your name..." maxlength="30" autocomplete="off" spellcheck="false"><button class="w-btn" onclick="enterName()">ENTER →</button></div><div class="w-skip" onclick="enterName('Visitor')">skip — enter as guest</div><div class="w-note">Stored locally only. Never transmitted.</div></div></div>
+<div class="sidebar" id="sidebar"></div>
+<div id="mainContent">
+<canvas id="matrixBg"></canvas>
+<div class="topbar"><div class="s"><span class="ld"></span> ONLINE</div><div class="sp"></div><div class="s">VISITORS: <span class="v" id="vc">—</span></div><div class="sp"></div><div class="s">SESSION: <span class="v" id="sid">—</span></div><div class="sp"></div><div class="s">UPTIME: <span class="v" id="ut">00:00:00</span></div></div>
+<nav><div class="nav-in"><div class="nav-logo" onclick="goTo('hero')">AP<span class="bk">_</span></div><div class="nav-links" id="nk"><span onclick="goTo('hero')">Home</span><span onclick="goTo('terminal-sec')">Terminal</span><span onclick="goTo('skills')">Arsenal</span><span onclick="goTo('experience')">Ops</span><span onclick="goTo('projects')">Projects</span><span onclick="goTo('cases')">Cases</span><span onclick="goTo('tools-sec')">Tools</span><span onclick="goTo('osint')">OSINT</span><span onclick="goTo('contact')">Contact</span></div><div class="hm" onclick="document.getElementById('nk').classList.toggle('op')"><span></span><span></span><span></span></div></div></nav>
+
+<!-- MARQUEE -->
+<div class="marquee" style="position:relative;z-index:1;margin-top:96px"><div class="marquee-inner"><span class="hl">Penetration Testing</span><span>Incident Response</span><span class="hl">SOC Operations</span><span>MITRE ATT&CK</span><span class="hl">Threat Hunting</span><span>OSINT</span><span class="hl">Security Training</span><span>Zero Trust</span><span class="hl">Penetration Testing</span><span>Incident Response</span><span class="hl">SOC Operations</span><span>MITRE ATT&CK</span><span class="hl">Threat Hunting</span><span>OSINT</span><span class="hl">Security Training</span><span>Zero Trust</span></div></div>
+
+<!-- HERO -->
+<section class="hero" id="hero"><div class="pad mw"><div class="hero-grid"><div>
+<div class="g-banner" id="gBanner"><span class="g-close" onclick="this.parentElement.style.display='none'">✕</span><div class="g-text"><span class="tg" id="hTG"></span> <span class="name" id="hName"></span> — <span id="hMsg"></span></div></div>
+<div class="hero-tag"><span class="dot"></span> Available for Hire & Consulting</div>
+<h1 class="hero-name gl">Aashutosh<br><span class="hl">Prashant</span></h1>
+<p class="hero-role">// Cybersecurity Professional & Trainer</p>
+<p class="hero-desc">Offensive security practitioner, SOC analyst, and educator. I break systems to secure them — delivering pentesting, incident response, and security training across enterprise and academic environments.</p>
+<div class="hero-btns"><span class="btn bp" onclick="sendEmail()">📧 Hire Me</span><span class="btn" onclick="goTo('terminal-sec')">Open Terminal →</span><span class="btn" onclick="goTo('samples')">Work Samples ↓</span></div>
+</div>
+<div class="term"><div class="t-head"><span class="t-dot r"></span><span class="t-dot y"></span><span class="t-dot g"></span><span class="t-title">aashutosh@kali:~</span></div><div class="t-body">
+<div class="tl"><span class="pr">┌──(aashutosh㉿kali)-[~]</span></div><div class="tl"><span class="pr">└─$ </span><span class="cm">cat profile.json</span></div><div class="tl"><span class="op">{</span></div><div class="tl"><span class="op">&nbsp;&nbsp;"role": </span><span class="vl">"Cybersecurity Professional"</span></div><div class="tl"><span class="op">&nbsp;&nbsp;"location": </span><span class="vl">"Dehradun, India"</span></div><div class="tl"><span class="op">&nbsp;&nbsp;"frameworks": </span><span class="vl">"NIST | SOC | MITRE ATT&CK"</span></div><div class="tl"><span class="op">&nbsp;&nbsp;"spec": [</span><span class="vl">"Pentesting"</span><span class="op">, </span><span class="vl">"IR"</span><span class="op">, </span><span class="vl">"Training"</span><span class="op">]</span></div><div class="tl"><span class="op">}</span><span class="cb"></span></div>
+</div></div></div></div></section>
+
+<!-- TERMINAL -->
+<section class="sec sec-dark" id="terminal-sec"><span class="sec-num">01</span><div class="pad mw">
+<div class="sh fi"><div class="s-tag">Interactive Shell</div><h2 class="s-title">Hacker Terminal</h2><div class="s-line"></div></div>
+<div class="term fi" id="interTerm"><div class="t-head"><span class="t-dot r"></span><span class="t-dot y"></span><span class="t-dot g"></span><span class="t-title">aashutosh@kali:~/resume</span><span style="font-family:'Share Tech Mono',monospace;font-size:.64rem;color:var(--g);margin-left:auto;letter-spacing:1px">LIVE</span></div><div class="t-body" id="termBody"><div id="termOutput"></div><div class="t-input"><span class="pr">$ </span><input type="text" id="termInput" spellcheck="false" autocomplete="off" placeholder="type help..."></div></div></div>
+</div></section>
+
+<!-- SKILLS -->
+<section class="sec" id="skills"><span class="sec-num">02</span><div class="pad mw">
+<div class="sh fi"><div class="s-tag">Security Arsenal</div><h2 class="s-title">Knowledge &<br>Capabilities</h2><div class="s-line"></div></div>
+<div class="sk-grid fi"><div class="sk-radar"><canvas id="radarCv" width="440" height="440"></canvas></div><div class="sk-cats" id="skCats"></div></div>
+<div class="s-sub fi"><div class="s-tag">Proficiency Matrix</div><div class="s-sub-t">Tool Mastery</div></div>
+<div class="tb-grid fi" id="tbGrid"></div>
+</div></section>
+
+<!-- EXPERIENCE -->
+<section class="sec sec-dark" id="experience"><span class="sec-num">03</span><div class="pad mw">
+<div class="sh fi"><div class="s-tag">Field Operations</div><h2 class="s-title">Professional<br>Experience</h2><div class="s-line"></div></div>
+<div class="tl-wrap fi">
+<div class="tl-item"><div class="tl-date">SEP 2025 — PRESENT</div><div class="tl-role">Assistant Professor</div><div class="tl-org">Bahra University</div><ul class="tl-pts"><li>Teaching cybersecurity and computer applications at UG & PG levels</li><li>Hands-on labs — ethical hacking, network security, digital forensics</li><li>Research project guidance and publication workflows</li></ul></div>
+<div class="tl-item"><div class="tl-date">FEB — SEP 2025</div><div class="tl-role">Faculty & Founder — DigiDefend Cyber Cell</div><div class="tl-org">Tula's Institute, Dehradun</div><ul class="tl-pts"><li>Founded institute's first Cybersecurity Cell for hands-on learning</li><li>CO-PO mapping curriculum development for accreditation</li><li>Mentored students in research and cybersecurity career paths</li></ul></div>
+<div class="tl-item"><div class="tl-date">AUG 2024 — JAN 2025</div><div class="tl-role">Freelance Cybersecurity Trainer</div><div class="tl-org">Tru Security / Insuretech Skills</div><ul class="tl-pts"><li>CEH/Security+ certification prep, internships, security awareness</li></ul></div>
+<div class="tl-item"><div class="tl-date">FEB — AUG 2024</div><div class="tl-role">Cybersecurity Analyst & Trainer</div><div class="tl-org">Senselearner Technologies</div><ul class="tl-pts"><li>Workshops, pentesting labs, digital forensics, certification training</li></ul></div>
+<div class="tl-item"><div class="tl-date">JUN 2023 — JAN 2024</div><div class="tl-role">Project Assistant (UCOST Research)</div><div class="tl-org">Uttaranchal University</div><ul class="tl-pts"><li>IoT device design, security R&D, project management</li></ul></div>
+</div></div></section>
+
+<!-- PROJECTS -->
+<section class="sec" id="projects"><span class="sec-num">04</span><div class="pad mw">
+<div class="sh fi"><div class="s-tag">Build Log</div><h2 class="s-title">Projects</h2><div class="s-line"></div><p style="font-size:1.05rem;color:var(--t2);margin-top:14px">Click any project to expand details, demos & links</p></div>
+<div class="proj-grid fi" id="projGrid"></div>
+</div></section>
+
+<!-- WORK SAMPLES -->
+<section class="sec sec-dark" id="samples"><span class="sec-num">05</span><div class="pad mw">
+<div class="sh fi"><div class="s-tag">Deliverables</div><h2 class="s-title">Reports &<br>Work Samples</h2><div class="s-line"></div></div>
+<div class="ws-grid fi" id="wsGrid"></div>
+</div></section>
+
+<!-- CASES -->
+<section class="sec" id="cases"><span class="sec-num">06</span><div class="pad mw">
+<div class="sh fi"><div class="s-tag">Incident Reports</div><h2 class="s-title">Case Studies</h2><div class="s-line"></div></div>
+<div class="case-grid fi">
+<div class="case"><div class="case-head"><span class="case-sev cr">Critical</span><span class="case-name">Enterprise APT Simulation</span></div><div class="case-body"><div class="case-row"><span class="case-lbl">Scenario</span><span class="case-val">Spear-phishing + Active Directory lateral movement</span></div><div class="case-row"><span class="case-lbl">Result</span><span class="case-val">Detection time 72h→4h; automated SOC containment playbooks</span></div><div class="case-tags"><span class="case-tag">MITRE ATT&CK</span><span class="case-tag">ELK Stack</span><span class="case-tag">Snort</span><span class="case-tag">Active Directory</span></div></div></div>
+<div class="case"><div class="case-head"><span class="case-sev hi">High</span><span class="case-name">Zero Trust Academic Infrastructure</span></div><div class="case-body"><div class="case-row"><span class="case-lbl">Scenario</span><span class="case-val">Flat network, 500+ endpoints, shared credentials</span></div><div class="case-row"><span class="case-lbl">Result</span><span class="case-val">85% attack surface reduction; NIST 800-207 compliant</span></div><div class="case-tags"><span class="case-tag">Zero Trust</span><span class="case-tag">Azure AD</span><span class="case-tag">Okta</span><span class="case-tag">NIST</span></div></div></div>
+<div class="case"><div class="case-head"><span class="case-sev hi">High</span><span class="case-name">SCADA Security Hardening</span></div><div class="case-body"><div class="case-row"><span class="case-lbl">Scenario</span><span class="case-val">Exposed Modbus endpoints, unencrypted MQTT</span></div><div class="case-row"><span class="case-lbl">Result</span><span class="case-val">All ICS channels secured; zero downtime migration</span></div><div class="case-tags"><span class="case-tag">ICS/SCADA</span><span class="case-tag">MQTT</span><span class="case-tag">TLS</span><span class="case-tag">Raspberry Pi</span></div></div></div>
+<div class="case"><div class="case-head"><span class="case-sev md">Medium</span><span class="case-name">ML-Powered Phishing Pipeline</span></div><div class="case-body"><div class="case-row"><span class="case-lbl">Scenario</span><span class="case-val">200+ weekly phishing attempts; SOC alert fatigue</span></div><div class="case-row"><span class="case-lbl">Result</span><span class="case-val">94.7% detection accuracy; 60% less manual review</span></div><div class="case-tags"><span class="case-tag">NLP</span><span class="case-tag">Machine Learning</span><span class="case-tag">SOC Automation</span></div></div></div>
+</div></div></section>
+
+<!-- TOOLS -->
+<section class="sec sec-dark" id="tools-sec"><span class="sec-num">07</span><div class="pad mw">
+<div class="sh fi"><div class="s-tag">Live Recon</div><h2 class="s-title">Security Toolkit</h2><div class="s-line"></div></div>
+<div class="tool-grid fi">
+<div class="tool"><div class="tool-head"><div class="tool-name">🔍 GHDB Dork Builder</div><span class="tool-badge">INTERACTIVE</span></div><div class="tool-body"><div class="tool-presets"><span class="tool-preset" onclick="sD('intitle:\"index of\" password')">Exposed Indexes</span><span class="tool-preset" onclick="sD('filetype:sql \"INSERT INTO\"')">SQL Dumps</span><span class="tool-preset" onclick="sD('inurl:admin login')">Admin Panels</span><span class="tool-preset" onclick="sD('filetype:env DB_PASSWORD')">Env Files</span></div><div class="tool-row"><input class="tool-inp" id="dI" placeholder='Enter Google dork...'><button class="tool-btn" onclick="eD()">Search →</button></div><div class="tool-out" id="dO"><span style="color:var(--c)">// Select preset or type dork → opens Google</span></div></div></div>
+<div class="tool"><div class="tool-head"><div class="tool-name">📡 Subnet Calculator</div><span class="tool-badge">LIVE</span></div><div class="tool-body"><div class="tool-row"><input class="tool-inp" id="snI" placeholder="192.168.1.0/24"><button class="tool-btn" onclick="cS()">Calc</button></div><div class="subnet-grid" id="snR" style="display:none"><div class="subnet-cell"><div class="lbl">Network</div><div class="val" id="sn1">—</div></div><div class="subnet-cell"><div class="lbl">Broadcast</div><div class="val" id="sn2">—</div></div><div class="subnet-cell"><div class="lbl">Mask</div><div class="val" id="sn3">—</div></div><div class="subnet-cell"><div class="lbl">Wildcard</div><div class="val" id="sn4">—</div></div><div class="subnet-cell"><div class="lbl">Host Range</div><div class="val" id="sn5">—</div></div><div class="subnet-cell"><div class="lbl">Total Hosts</div><div class="val" id="sn6">—</div></div></div></div></div>
+<div class="tool"><div class="tool-head"><div class="tool-name">🔐 Hash Generator</div><span class="tool-badge">LIVE</span></div><div class="tool-body"><div class="tool-row"><input class="tool-inp" id="hI" placeholder="Enter text to hash..."><button class="tool-btn" onclick="gH()">Hash</button></div><div class="hash-list" id="hR"></div></div></div>
+<div class="tool"><div class="tool-head"><div class="tool-name">🔑 Password Strength</div><span class="tool-badge">LOCAL ONLY</span></div><div class="tool-body"><div class="tool-row"><input class="tool-inp" id="pI" placeholder="Test a password..."><button class="tool-btn" onclick="cP()">Check</button></div><div class="tool-out" id="pO"><span style="color:var(--c)">// 100% client-side — nothing leaves your browser</span></div></div></div>
+<div class="tool"><div class="tool-head"><div class="tool-name">⚙ Base64 Encode/Decode</div><span class="tool-badge">LIVE</span></div><div class="tool-body"><div class="tool-row"><input class="tool-inp" id="bI" placeholder="Text or Base64..."><button class="tool-btn" onclick="bE()" style="border-color:var(--c);color:var(--c)">Encode</button><button class="tool-btn" onclick="bD()">Decode</button></div><div class="tool-out" id="bO"></div></div></div>
+<div class="tool"><div class="tool-head"><div class="tool-name">🌐 URL Encoder/Decoder</div><span class="tool-badge">LIVE</span></div><div class="tool-body"><div class="tool-row"><input class="tool-inp" id="uI" placeholder="URL string..."><button class="tool-btn" onclick="uE()" style="border-color:var(--c);color:var(--c)">Encode</button><button class="tool-btn" onclick="uD()">Decode</button></div><div class="tool-out" id="uO"></div></div></div>
+</div></div></section>
+
+<!-- OSINT -->
+<section class="sec" id="osint"><span class="sec-num">08</span><div class="pad mw">
+<div class="sh fi"><div class="s-tag">OSINT Intelligence</div><h2 class="s-title">OSINT Toolkit</h2><div class="s-line"></div></div>
+<div class="tool-grid fi">
+<div class="tool"><div class="tool-head"><div class="tool-name">🕵 WHOIS Lookup</div><span class="tool-badge os">OSINT</span></div><div class="tool-body"><div class="tool-row"><input class="tool-inp" id="whI" placeholder="example.com"><button class="tool-btn ob" onclick="oG('whois')">Lookup →</button></div><div class="tool-out" id="whO"><span style="color:#d580ff">// Domain WHOIS → opens who.is</span></div></div></div>
+<div class="tool"><div class="tool-head"><div class="tool-name">📡 Shodan Search</div><span class="tool-badge os">OSINT</span></div><div class="tool-body"><div class="tool-presets"><span class="tool-preset" onclick="document.getElementById('shI').value='webcam'">Webcams</span><span class="tool-preset" onclick="document.getElementById('shI').value='port:3389 country:US'">RDP</span><span class="tool-preset" onclick="document.getElementById('shI').value='apache country:IN'">Apache IN</span></div><div class="tool-row"><input class="tool-inp" id="shI" placeholder="Shodan query..."><button class="tool-btn ob" onclick="oG('shodan')">Search →</button></div><div class="tool-out" id="shO"><span style="color:#d580ff">// IoT search → shodan.io</span></div></div></div>
+<div class="tool"><div class="tool-head"><div class="tool-name">🔍 VirusTotal</div><span class="tool-badge os">OSINT</span></div><div class="tool-body"><div class="tool-row"><input class="tool-inp" id="vtI" placeholder="URL, IP, hash..."><button class="tool-btn ob" onclick="oG('vt')">Scan →</button></div><div class="tool-out" id="vtO"><span style="color:#d580ff">// 70+ engines → virustotal.com</span></div></div></div>
+<div class="tool"><div class="tool-head"><div class="tool-name">🌍 IP Geolocation</div><span class="tool-badge os">OSINT</span></div><div class="tool-body"><div class="tool-row"><input class="tool-inp" id="geoI" placeholder="IP address..."><button class="tool-btn ob" onclick="oG('geo')">Locate →</button></div><div class="tool-out" id="geoO"><span style="color:#d580ff">// Geolocate → ipinfo.io</span></div></div></div>
+<div class="tool"><div class="tool-head"><div class="tool-name">📧 Breach Check</div><span class="tool-badge os">OSINT</span></div><div class="tool-body"><div class="tool-row"><input class="tool-inp" id="hbI" placeholder="email@example.com"><button class="tool-btn ob" onclick="oG('hibp')">Check →</button></div><div class="tool-out" id="hbO"><span style="color:#d580ff">// HaveIBeenPwned</span></div></div></div>
+<div class="tool"><div class="tool-head"><div class="tool-name">⏱ Wayback Machine</div><span class="tool-badge os">OSINT</span></div><div class="tool-body"><div class="tool-row"><input class="tool-inp" id="wbI" placeholder="example.com"><button class="tool-btn ob" onclick="oG('wb')">History →</button></div><div class="tool-out" id="wbO"><span style="color:#d580ff">// Snapshots → archive.org</span></div></div></div>
+</div>
+<div class="s-sub fi"><div class="s-sub-t">Quick-Access Resources</div></div>
+<div class="osint-grid fi" id="osintGrid"></div>
+</div></section>
+
+<!-- PUBS/EDU/CERTS/CONTACT -->
+<section class="sec sec-dark" id="publications"><span class="sec-num">09</span><div class="pad mw">
+<div class="sh fi"><div class="s-tag">Research Output</div><h2 class="s-title">Publications</h2><div class="s-line"></div></div>
+<div class="pub-list fi">
+<div class="pub"><span class="pub-type">Conf</span><div><div class="pub-title">AI-Driven Cyber Defence for Space-Based Internet Systems</div><div class="pub-status">⏳ Under Review</div></div></div>
+<div class="pub"><span class="pub-type">Conf</span><div><div class="pub-title">ABOSES: Enhancing CIA Security in Satellite & Aircraft Communication</div><div class="pub-status">⏳ Under Review</div></div></div>
+<div class="pub"><span class="pub-type">Journal</span><div><div class="pub-title">Sentiment Analysis on Medical Records with Clinical Decision Support</div><div class="pub-status">⏳ Under Review</div></div></div>
+<div class="pub"><span class="pub-type">Conf</span><div><div class="pub-title">Multimodal Deep Learning Framework for Early Depression Detection</div><div class="pub-status">⏳ Under Review</div></div></div>
+</div></div></section>
+
+<section class="sec" id="education"><span class="sec-num">10</span><div class="pad mw">
+<div class="sh fi"><div class="s-tag">Academic</div><h2 class="s-title">Education</h2><div class="s-line"></div></div>
+<div class="edu-grid fi"><div class="edu-card"><div class="edu-deg">Master of Computer Applications (MCA)</div><div class="edu-uni">Uttaranchal University, Dehradun</div></div><div class="edu-card"><div class="edu-deg">Bachelor of Computer Applications (BCA)</div><div class="edu-uni">CSJM University, Kanpur</div></div></div>
+</div></section>
+
+<section class="sec sec-dark" id="certs"><span class="sec-num">11</span><div class="pad mw">
+<div class="sh fi"><div class="s-tag">Credentials</div><h2 class="s-title">Certifications</h2><div class="s-line"></div></div>
+<div class="cert-grid fi" id="certGrid"></div>
+</div></section>
+
+<section class="sec" id="contact"><span class="sec-num">12</span><div class="pad mw">
+<div class="sh fi"><div class="s-tag">Contact Surface</div><h2 class="s-title">Get In Touch</h2><div class="s-line"></div></div>
+<div class="contact-grid fi">
+<div class="contact-card" onclick="sendEmail()"><div class="contact-icon">📧</div><div><div class="contact-lbl">Email — Auto Draft</div><div class="contact-val">aashutoshprashant&#64;gmail.com</div><div class="contact-hint">Pre-written email opens →</div></div></div>
+<div class="contact-card" onclick="sendEmail('training')"><div class="contact-icon">🎓</div><div><div class="contact-lbl">Training Inquiry</div><div class="contact-val">Request cybersecurity training</div><div class="contact-hint">Pre-filled proposal →</div></div></div>
+<div class="contact-card" onclick="sendEmail('consulting')"><div class="contact-icon">🛡</div><div><div class="contact-lbl">Security Consulting</div><div class="contact-val">Engage for assessment</div><div class="contact-hint">Pre-filled inquiry →</div></div></div>
+<div class="contact-card" onclick="window.open('https://www.linkedin.com/in/anshobrii/','_blank')"><div class="contact-icon">🔗</div><div><div class="contact-lbl">LinkedIn</div><div class="contact-val">linkedin.com/in/anshobrii</div><div class="contact-hint">Opens profile →</div></div></div>
+<div class="contact-card" onclick="window.open('https://github.com/anshobrii','_blank')"><div class="contact-icon">🐙</div><div><div class="contact-lbl">GitHub</div><div class="contact-val">github.com/anshobrii</div><div class="contact-hint">Opens repos →</div></div></div>
+<div class="contact-card" style="cursor:default"><div class="contact-icon">📍</div><div><div class="contact-lbl">Location</div><div class="contact-val">Dehradun, Uttarakhand, India</div></div></div>
+</div></div></section>
+
+<footer class="footer"><div class="pad mw"><p><span>&lt;</span> Built by <span>Aashutosh Prashant</span> — Securing the Digital Frontier <span>/&gt;</span></p></div></footer>
+</div>
